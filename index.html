@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Marvin — Career verification</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Marvin home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>marvin<span class="brand-period">.</span></span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav>
+          <a class="nav-link active" href="#verifications" aria-current="page">
+            <span aria-hidden="true">▦</span> Verifications
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="profile-mark" aria-hidden="true">M</div>
+          <div>
+            <strong>Marvin workspace</strong>
+            <span>Demo account</span>
+          </div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main id="verifications" class="main-content">
+        <header class="topbar">
+          <span class="breadcrumb">Workspace <span aria-hidden="true">/</span> Verifications</span>
+          <span class="demo-pill"><span aria-hidden="true"></span> Prototype mode</span>
+        </header>
+
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">CALL OPERATIONS</p>
+            <h1 id="page-title">Career verifications</h1>
+            <p class="subtitle">Track employer references and verification call progress.</p>
+          </div>
+          <a class="text-link" href="#add-verification">＋ Add verification</a>
+        </section>
+
+        <div class="demo-notice" role="note">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p><strong>Demo only.</strong> Call actions are simulated in this page. No calls are placed and no data is sent.</p>
+        </div>
+
+        <section class="stats-grid" aria-label="Verification summary">
+          <article class="stat-card">
+            <span class="stat-label">Total verifications</span>
+            <strong id="total-count" class="stat-value">0</strong>
+            <span class="stat-foot">In this session</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Ready to call</span>
+            <strong id="queued-count" class="stat-value">0</strong>
+            <span class="stat-foot"><span class="status-dot queued"></span> Queued</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Completed</span>
+            <strong id="completed-count" class="stat-value">0</strong>
+            <span class="stat-foot"><span class="status-dot complete"></span> Demo outcomes</span>
+          </article>
+        </section>
+
+        <section class="records-panel" aria-labelledby="records-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="records-title">Verification queue</h2>
+              <p>Employer contacts added during this session</p>
+            </div>
+            <label class="filter-label" for="status-filter">Status
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="queued">Queued</option>
+                <option value="calling">Calling</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">CANDIDATE / EMPLOYER</th>
+                  <th scope="col">CONTACT</th>
+                  <th scope="col">PHONE</th>
+                  <th scope="col">STATUS</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="verification-list"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">↗</span>
+              <strong id="empty-title">No verifications yet</strong>
+              <p id="empty-copy">Add an employer contact to start building your queue.</p>
+              <a href="#add-verification">Add a verification <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <p id="announcement" class="sr-only" aria-live="polite"></p>
+        </section>
+
+        <section id="add-verification" class="form-panel" aria-labelledby="form-title">
+          <div class="form-intro">
+            <span class="form-icon" aria-hidden="true">＋</span>
+            <div>
+              <h2 id="form-title">Add a verification</h2>
+              <p>Enter the employer contact details for a career reference.</p>
+            </div>
+          </div>
+          <form id="verification-form">
+            <div class="form-grid">
+              <label>
+                Candidate name
+                <input name="candidate" autocomplete="name" placeholder="e.g. Alex Morgan" required>
+              </label>
+              <label>
+                Employer
+                <input name="employer" autocomplete="organization" placeholder="e.g. Northstar Labs" required>
+              </label>
+              <label>
+                Contact name
+                <input name="contact" placeholder="e.g. Jordan Lee" required>
+              </label>
+              <label>
+                Contact phone
+                <input name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 010-1234" required>
+              </label>
+            </div>
+            <div class="form-actions">
+              <span>Records are kept in this page only.</span>
+              <button class="primary-button" type="submit">Add to queue <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+        <footer>Marvin Career Verification <span>·</span> Prototype</footer>
+      </main>
+    </div>
+  </body>
+</html>
